@@ -19,7 +19,10 @@ def normalize_record_datetime(value: Any) -> datetime | None:
         except OverflowError:
             return None
     elif isinstance(value, str) and value.strip().isdigit():
-        numeric = float(value.strip())
+        try:
+            numeric = float(value.strip())
+        except ValueError:
+            return None
     else:
         text = str(value).strip()
         if text.endswith("Z"):
