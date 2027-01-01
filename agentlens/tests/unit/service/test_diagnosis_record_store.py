@@ -848,6 +848,14 @@ def test_query_record_list_tolerates_unrepresentable_sort_timestamps():
             "attributes.summary": "bad-float",
             "attributes.diagnosed_at": float("inf"),
         },
+        {
+            **base,
+            "attributes.uuid": "r-superscript-digit",
+            "attributes.target_id": "trace-superscript-digit",
+            "attributes.summary": "superscript-digit",
+            "attributes.diagnosed_at": "12²",
+            "attributes.target_created_at": "12²",
+        },
     ]
     store = DiagnosisRecordStore(
         _ListReader(rows),
@@ -861,7 +869,7 @@ def test_query_record_list_tolerates_unrepresentable_sort_timestamps():
         sort_order="desc",
     )
 
-    assert total == 3
+    assert total == 4
     assert items[0].uuid == "r-valid"
 
 
